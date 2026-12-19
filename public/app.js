@@ -127,14 +127,40 @@ function leader(id, state) {
   link.value = invite;
   const stats = el('ul', { class: 'role-list', id: 'progress-list' });
   roleRows(stats, state);
-  const close = btn('Close room', event => {
-    if (!window.confirm('Close this room and delete its script and progress?')) return;
-    void run(event.currentTarget, async () => {
+  let closing = false;
+  const feedback = el('p', { class: 'help', role: 'status' });
+  const close = btn('Close room', () => {
+    feedback.textContent = '';
+    dialog.showModal();
+    keep.focus();
+  });
+  const keep = btn('Keep room open', () => dialog.close());
+  const confirmClose = btn('Delete room', async () => {
+    if (closing) return;
+    closing = true;
+    keep.disabled = confirmClose.disabled = true;
+    feedback.textContent = 'Closing the room…';
+    try {
       await api('/' + id + '/close', {}, secret);
       sessionStorage.removeItem('cue:' + id);
+      dialog.close();
       location.hash = '';
-    });
+    } catch (error) {
+      feedback.textContent = error.status ? error.message : 'Couldn’t close the room. Try again.';
+      closing = false;
+      keep.disabled = confirmClose.disabled = false;
+      keep.focus();
+    }
   });
+  confirmClose.classList.add('danger');
+  const dialog = el('dialog', {
+    class: 'panel close-dialog', 'aria-labelledby': 'close-title', 'aria-describedby': 'close-details',
+    oncancel: event => { if (closing) event.preventDefault(); },
+    onclose: () => { if (!closing) close.focus(); },
+  },
+  el('h2', { id: 'close-title' }, 'Close this rehearsal?'),
+  el('p', { class: 'help', id: 'close-details' }, 'The script and all progress will be deleted. The invite link will stop working.'),
+  actionBar(keep, confirmClose), feedback);
   show(panel(header('HOST VIEW', state.title, 'Share the invite and follow each role’s progress without interrupting rehearsal.'),
     box(el('h2', {}, 'Invite'), el('label', { for: 'invite' }, 'Invite link'), link,
       actionBar(btn('Copy invite', async () => {
@@ -142,7 +168,7 @@ function leader(id, state) {
         catch { link.focus(); link.select(); message('Select and copy the link.'); }
       }, true)),
       help('This room expires after 24 hours or when you close it. Use an example script in this prototype.')),
-    box(el('h2', {}, 'Group progress'), stats, actionBar(close))));
+    box(el('h2', {}, 'Group progress'), stats, actionBar(close)), dialog));
   const current = revision;
   poll = setInterval(async () => {
     try {
