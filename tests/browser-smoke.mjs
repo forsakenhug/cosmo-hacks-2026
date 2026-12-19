@@ -8,9 +8,10 @@ import { once } from 'node:events';
 import assert from 'node:assert/strict';
 import { makeServer } from '../server.mjs';
 mkdirSync('.qa', { recursive: true });
-const server = makeServer().listen(0, '127.0.0.1');
-await once(server, 'listening');
-const base = 'http://127.0.0.1:' + server.address().port;
+const external = process.env.CUE_RELAY_TEST_URL;
+const server = external ? null : makeServer().listen(0, '127.0.0.1');
+if (server) await once(server, 'listening');
+const base = external ? new URL(external).origin : 'http://127.0.0.1:' + server.address().port;
 const browser = await chromium.launch({ channel: 'msedge', headless: true });
 try {
   const desktop = await browser.newContext({ viewport: { width: 1440, height: 900 } });
@@ -89,5 +90,5 @@ try {
   console.log('Edge smoke: leader + isolated 360px guest, hidden/revealed answer, keyboard focus, retry, reload, live progress, closure.');
 } finally {
   await browser.close();
-  await new Promise(resolve => server.close(resolve));
+  if (server) await new Promise(resolve => server.close(resolve));
 }

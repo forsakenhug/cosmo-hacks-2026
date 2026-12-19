@@ -1,0 +1,31 @@
+{
+  "name": "cue-relay-cosmo-preview",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-01-15",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "ROOMS",
+        "class_name": "RehearsalRooms"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "RehearsalRooms"
+      ]
+    }
+  ],
+  "observability": {
+    "enabled": false
+  }
+}
