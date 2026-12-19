@@ -1,8 +1,8 @@
 # Cue Relay identity
 
-Cue Relay uses a text-only wordmark: Cue is heavier, Relay is set in cobalt.
-No standalone symbol, illustrated badge, or decorative favicon is used on
-this iteration.
+The Handoff is the Cue Relay mark. The two strokes pass the cue to one another.
+It pairs with the wordmark (a heavier Cue and a cobalt Relay) and stands alone
+as the browser favicon. The original single-ink vector is `public/handoff.svg`.
 
 - Canvas: flat cool gray (#f6f7f8). Reading surfaces: white.
 - Text: soft ink (#181b22). Action and focus: cobalt (#214caf).

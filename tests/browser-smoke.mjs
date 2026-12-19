@@ -13,6 +13,14 @@ const server = external ? null : makeServer().listen(0, '127.0.0.1');
 if (server) await once(server, 'listening');
 const base = external ? new URL(external).origin : 'http://127.0.0.1:' + server.address().port;
 const browser = await chromium.launch({ channel: 'msedge', headless: true });
+async function checkBrand(page) {
+  const brand = page.getByRole('link', { name: 'Cue Relay home' });
+  const mark = brand.locator('img[alt=""]');
+  await mark.evaluate(image => image.decode());
+  assert.equal(await mark.getAttribute('src'), '/handoff.svg');
+  assert.equal(await page.locator('link[rel="icon"]').getAttribute('href'), '/handoff.svg');
+  assert.equal(await page.locator('body').evaluate(body => getComputedStyle(body).backgroundColor), 'rgb(246, 247, 248)');
+}
 try {
   const desktop = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const phone = await browser.newContext({ viewport: { width: 360, height: 760 }, isMobile: true, hasTouch: true });
@@ -27,7 +35,7 @@ try {
   await leader.getByRole('link', { name: 'Cue Relay home' }).waitFor();
   assert.deepEqual(await leader.locator('.brand span').allTextContents(), ['Cue', 'Relay']);
   assert.equal(await leader.locator('body').evaluate(body => getComputedStyle(body).backgroundImage), 'none');
-  assert.equal(await leader.locator('.brand img').count(), 0);
+  await checkBrand(leader);
   assert.equal(await leader.locator('html').getAttribute('lang'), 'en');
   await leader.screenshot({ path: '.qa/home-desktop-en.png', fullPage: true });
   for (const width of [320, 390, 768]) {
@@ -35,6 +43,7 @@ try {
     await responsive.goto(base);
     await responsive.getByRole('button', { name: 'Create room' }).waitFor();
     assert.equal(await responsive.evaluate(() => document.documentElement.scrollWidth), width);
+    await checkBrand(responsive);
     const duration = await responsive.getByRole('button', { name: 'Create room' })
       .evaluate(button => getComputedStyle(button).transitionDuration);
     assert.equal(duration, '0s');
@@ -91,7 +100,7 @@ try {
   await leader.getByRole('link', { name: 'Cue Relay home' }).waitFor();
   assert.deepEqual(await leader.locator('.brand span').allTextContents(), ['Cue', 'Relay']);
   assert.equal(await leader.locator('body').evaluate(body => getComputedStyle(body).backgroundImage), 'none');
-  assert.equal(await leader.locator('.brand img').count(), 0);
+  await checkBrand(leader);
   await student.reload();
   await student.getByRole('heading', { name: 'Couldn’t join.' }).waitFor();
   assert.deepEqual(errors, []);
