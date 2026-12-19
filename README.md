@@ -14,10 +14,10 @@ npm start
 npm test
 ~~~
 
-Open http://127.0.0.1:4173 and choose **Usar roteiro de exemplo**, or paste a script with one **Speaker: line** per line. Create the room, copy the invitation, and open it in another browser or private window to join as a speaker. Use the complete invite fragment; the code that gives organizer access is separate from the invite.
+Open http://127.0.0.1:4173 and choose **Try an example**, or paste a script with one **Speaker: line** per line. Create the room, copy the invitation, and open it in another browser or private window to join as a speaker. Use the complete invite fragment; the code that gives organizer access is separate from the invite.
 
 1. Read the cue and attempt the line out loud.
-2. Reveal the line, then select **Lembrei** or **Repetir depois**. Repeats are added to the end of the queue.
+2. Reveal the line, then select **I remembered** or **Try again later**. Repeats are added to the end of the queue.
 3. Watch the leader dashboard update. Its mastery counter and first-attempt count are separate.
 
 The default server is loopback-only. The same process can serve multiple browser sessions, but a link using 127.0.0.1 cannot work on another device. For a hosted pilot, use an authorized HTTPS host with appropriate traffic limits. The server uses in-memory rooms: no persistence across server restarts, no account recovery, and no join after closing or 24 hours. A participant's private tab session is required to resume an occupied role; for this prototype a leader can create a fresh room if a participant loses that session.

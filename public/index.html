@@ -1,21 +1,29 @@
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <title>Cue Relay · Ensaio em grupo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#eef2ff">
+  <title>Cue Relay · Group rehearsal</title>
   <link rel="stylesheet" href="/style.css">
   <script type="module" src="/app.js"></script>
 </head>
 <body>
-  <header class="bar"><a class="brand" href="/"><span class="mark" aria-hidden="true">↳</span> Cue Relay</a><span class="edition">COSMO HACKS 2026</span></header>
+  <header class="bar">
+    <a class="brand glass" href="/" aria-label="Cue Relay home">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><path d="M7 12h13m-4-4 4 4-4 4M25 20H12m4-4-4 4 4 4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span> Cue Relay
+    </a>
+    <span class="edition"><span aria-hidden="true"></span> Cosmo Hacks 2026</span>
+  </header>
   <main>
     <p class="notice" id="notice" role="status" aria-live="polite" hidden></p>
-    <div id="view" aria-busy="true"><p>Preparando o ensaio…</p></div>
-    <noscript>Ative o JavaScript para entrar na sala de ensaio.</noscript>
+    <div id="view" aria-busy="true"><p>Getting your rehearsal ready…</p></div>
+    <noscript>Turn on JavaScript to enter a rehearsal room.</noscript>
   </main>
-  <footer>Sem conta. Sem gravação. Só o ensaio.</footer>
+  <footer><span>Cue Relay</span><p>No accounts. No recordings.</p></footer>
 </body>
 </html>
