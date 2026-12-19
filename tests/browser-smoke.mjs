@@ -24,6 +24,8 @@ try {
   }
   await leader.goto(base);
   await leader.getByRole('button', { name: 'Create room' }).waitFor();
+  await leader.locator('.mark').evaluate(img => img.decode());
+  assert.equal(await leader.locator('link[rel=icon]').getAttribute('href'), '/cue-relay.svg');
   assert.equal(await leader.locator('html').getAttribute('lang'), 'en');
   await leader.screenshot({ path: '.qa/home-desktop-en.png', fullPage: true });
   for (const width of [320, 390, 768]) {
@@ -84,6 +86,8 @@ try {
   assert.equal(await leader.evaluate(() => document.activeElement.textContent), 'Delete room');
   await leader.keyboard.press('Enter');
   await leader.getByRole('button', { name: 'Create room' }).waitFor();
+  await leader.locator('.mark').evaluate(img => img.decode());
+  assert.equal(await leader.locator('link[rel=icon]').getAttribute('href'), '/cue-relay.svg');
   await student.reload();
   await student.getByRole('heading', { name: 'Couldn’t join.' }).waitFor();
   assert.deepEqual(errors, []);

@@ -78,14 +78,15 @@ function home(focus = true) {
   actionBar(submit, btn('Try an example', () => { name.value = 'Science fair'; script.value = sample; name.focus(); })),
   );
   const exchange = el('div', { class: 'relay', 'aria-label': 'Sample turn handoff' },
+    el('p', { class: 'relay-caption' }, 'A CUE IN TWO PARTS'),
     el('div', { class: 'relay-card glass' }, el('span', { class: 'relay-orb', 'aria-hidden': 'true' }, 'M'),
       el('div', {}, el('span', { class: 'relay-label' }, 'Maya · The cue'), el('strong', {}, '“What can we change at school?”'))),
     el('div', { class: 'relay-card glass' }, el('span', { class: 'relay-orb', 'aria-hidden': 'true' }, 'R'),
       el('div', {}, el('span', { class: 'relay-label' }, 'Ravi · Your turn'), el('strong', {}, 'Say your line from memory.'))),
   );
   show(el('div', { class: 'layout' },
-    el('section', { class: 'hero' }, header('GROUP REHEARSAL', 'Know when it’s your turn.', 'Drop in a script and share a link. Everyone practices from their cue, then checks the line they need to remember.'), exchange),
-    box(el('p', { class: 'kicker' }, '01 / START HERE'), el('h2', {}, 'Set up a rehearsal'), form)), focus);
+    el('section', { class: 'hero' }, header('THE REHEARSAL ROOM', 'The next line is yours.', 'Drop in a script and share a link. Everyone practices from their cue, then checks the line they need to remember.'), exchange),
+    box(el('p', { class: 'kicker' }, 'REHEARSAL SETUP'), el('h2', {}, 'Set up a rehearsal'), form)), focus);
 }
 function join(id, invite, data) {
   const field = el('fieldset', {}, el('legend', {}, 'Choose your role'));
