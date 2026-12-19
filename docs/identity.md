@@ -1,19 +1,14 @@
-
 # Cue Relay identity
 
-**Idea: backstage before the first line.** Cue Relay helps performers hand off
-a script, not trade messages. The mark pairs two cue shapes with a diagonal
-handoff. Use it in the wordmark badge and favicon; it is not an interactive icon.
+Cue Relay uses a text-only wordmark: Cue is heavier, Relay is set in cobalt.
+No standalone symbol, illustrated badge, or decorative favicon is used on
+this iteration.
 
-- **Backstage** (#181020): the room and surrounding space.
-- **Cue light** (#ffc2a6): the principal action and the next speaker.
-- **Mint check** (#a9efda): a revealed line or positive progress. Text always
-  explains the state in addition to the color.
-- **Paper** (#fff5ef): reading text and the warm edge of highlights.
-- **Type**: a wide editorial serif for the invitation into rehearsal, the
-  platform sans-serif for form fields, lines, status and keyboard controls.
+- Canvas: flat cool gray (#f6f7f8). Reading surfaces: white.
+- Text: soft ink (#181b22). Action and focus: cobalt (#214caf).
+- The paired rehearsal cards explain the handoff; they are not product controls.
+- Editorial serif on the homepage headline. Platform sans-serif for actions,
+  names, cues and all other UI.
 
-Use the paired cue cards to tell the visual story; avoid stock stage imagery.
-Keep script, cue, and answer surfaces opaque. The glass effect belongs to
-navigation, actions and the illustrative cue cards. Keep the opaque fallback
-and honor reduced-motion, reduced-transparency and high-contrast settings.
+Keep the canvas flat. Reserve the frosted material for navigation and controls,
+and retain the opaque fallback and reduced-motion treatment.
